@@ -7,10 +7,10 @@ from pypnusershub.tests.utils import set_logged_user
 from geonature.tests.utils import get_id_nomenclature
 from geonature.utils.env import db
 
-from gn_module_individuals.schemas import DeploymentWriteSchema
-from gn_module_individuals.models import IndividualDeployments
-from gn_module_individuals.tests.fixtures.deployments import _make_deployment
-from gn_module_individuals.utils.errors import ApiErrorCode
+from gn_module_individuals_managment.schemas import DeploymentWriteSchema
+from gn_module_individuals_managment.models import IndividualDeployments
+from gn_module_individuals_managment.tests.fixtures.deployments import _make_deployment
+from gn_module_individuals_managment.utils.errors import ApiErrorCode
 
 
 def _valid_payload(individual, **overrides):
