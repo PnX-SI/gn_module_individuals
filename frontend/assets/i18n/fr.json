@@ -4,7 +4,7 @@
             "Individuals" : "Individus",
             "Observations": "Observations",
             "Captures": "Captures",
-            "TrackingDevices": "Dispositifs de suivi"
+            "TrackingDevices": "Equipements de suivi"
         },
         "Individuals": {
             "Fields": {
@@ -20,7 +20,7 @@
                 "last_observation_date" : "Dernière observation",
                 "last_observation_observers_name" : "Dernier(s) observateur(s)",
                 "taxref_nom_vern" : "Nom vernaculaire",
-                "deployed_devices" : "Dispositif(s) de suivi déployé(s)",
+                "deployed_devices" : "Equipement(s) de suivi déployé(s)",
                 "deployed_markings" : "Marquage(s) déployé(s)",
                 "deployments" : "Déploiement(s) associé(s)",
                 "modules": "Module(s) GeoNature associé(s)"
@@ -71,11 +71,11 @@
             "Label": "Déploiement",
             "Fields": {
                 "id_deployment" : "ID du déploiement",
-                "id_tracking_device" : "ID du dispositif de suivi",
-                "tracking_device_info" : "Dispositif de suivi",
+                "id_tracking_device" : "ID du équipement de suivi",
+                "tracking_device_info" : "Equipement de suivi",
                 "install_date" : "Date de déploiement",
                 "removal_date" : "Date de retrait",
-                "deployment_type_name" : "Type de dispositif",
+                "deployment_type_name" : "Type d'équipement'",
                 "deployment_location_name" : "Localisation",
                 "marking_code" : "Marquage",
                 "comment" : "Commentaire",
@@ -104,44 +104,44 @@
         "Devices": {
             "Fields": {
                 "id_tracking_device" : "Identifiant",
-                "id_nomenclature_device_type" : "Type de dispositif",
+                "id_nomenclature_device_type" : "Type d'équipement",
                 "provider_name" : "Fournisseur",
                 "code" : "Code",
                 "id_referer" : "Référent",
                 "comment" : "Commentaire",
                 "meta_create_date" : "Date de création",
                 "meta_update_date" : "Date de mise à jour",
-                "nomenclature_device_type_name" : "Type de dispositif",
+                "nomenclature_device_type_name" : "Type d'équipement",
                 "referer_name" : "Référent",
                 "digitiser_name" : "Rédacteur",
                 "last_individual_equipped_name" : "Dernier individu équipé",
                 "deployments" : "Individu(s) équipé(s)",
-                "device_label" : "Dispositif de suivi"
+                "device_label" : "Equipement de suivi"
             },
             "PlaceHolder": {
                 "provider_name": "Nom du fournisseur",
                 "code": "Code, n°",
                 "id_referer": "Référent",
-                "device_label" : "Dispositif de suivi"
+                "device_label" : "Equipement de suivi"
             },
             "Filters":{
                 "cd_nom": "Taxon"
             },
             "Titles": {
-                "Info": "Dispositif de suivi n°{{ id }}",
-                "Add" : "Ajout d'un dispositif de suivi",
-                "Edit" : "Modification du dispositif de suivi n°{{ id }}",
-                "Delete" : "Suppression du dispositif de suivi n°{{ id }}"
+                "Info": "Equipement de suivi n°{{ id }}",
+                "Add" : "Ajout d'un équipement de suivi",
+                "Edit" : "Modification de l'équipement de suivi n°{{ id }}",
+                "Delete" : "Suppression du équipement de suivi n°{{ id }}"
             },
             "Messages": {
-                "Added" : "Le dispositif de suivi a été créé.",
-                "Edited" : "Le dispositif de suivi n°{{ id }} a été modifié.",
-                "Deleted" : "Le dispositif de suivi n°{{ id }} a été supprimé."
+                "Added" : "Le équipement de suivi a été créé.",
+                "Edited" : "Le équipement de suivi n°{{ id }} a été modifié.",
+                "Deleted" : "Le équipement de suivi n°{{ id }} a été supprimé."
             },
             "Errors": {
-                "AddedNOK" : "Ce dispositif n'a pas pu être créé. Erreur : {{ error }}",
-                "EditedNOK" : "Le dispositif n°{{ id }} n'a pas pu être modifié. Erreur : {{ error }}",
-                "DeletedNOK" : "Le dispositif n°{{ id }} n'a pas pu être supprimé. Erreur : {{ error }}"
+                "AddedNOK" : "Cet équipement n'a pas pu être créé. Erreur : {{ error }}",
+                "EditedNOK" : "L'équipement n°{{ id }} n'a pas pu être modifié. Erreur : {{ error }}",
+                "DeletedNOK" : "L'équipement n°{{ id }} n'a pas pu être supprimé. Erreur : {{ error }}"
             }
         },
 
