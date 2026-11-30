@@ -5,7 +5,7 @@ from geonature.core.gn_permissions.models import PermAction, PermObject, Permiss
 from geonature.utils.env import db
 from pypnusershub.db.models import Application, Profils as Profil, User, UserApplicationRight
 
-from gn_module_individuals import MODULE_CODE
+from gn_module_individuals_managment import MODULE_CODE
 
 
 def _scope_value(scope):

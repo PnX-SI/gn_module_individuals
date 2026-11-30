@@ -11,10 +11,10 @@ from geonature.core.gn_permissions.models import PermAction, PermObject, Permiss
 from geonature.tests.utils import get_id_nomenclature
 from pypnusershub.tests.fixtures import teardown_logout_user
 
-from gn_module_individuals import MODULE_CODE, MODULE_LABEL, MODULE_PICTO
-from gn_module_individuals.blueprint import blueprint as indiv_blueprint
-from gn_module_individuals.models import TrackingDevices, IndividualDeployments
-from gn_module_individuals.tests.fixtures import *
+from gn_module_individuals_managment import MODULE_CODE, MODULE_LABEL, MODULE_PICTO
+from gn_module_individuals_managment.blueprint import blueprint as indiv_blueprint
+from gn_module_individuals_managment.models import TrackingDevices, IndividualDeployments
+from gn_module_individuals_managment.tests.fixtures import *
 
 pytest.endpoint = ""
 

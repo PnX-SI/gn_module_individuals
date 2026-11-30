@@ -6,7 +6,7 @@ from geonature.tests.fixtures import *
 from geonature.utils.env import db
 from geonature.tests.utils import get_id_nomenclature
 
-from gn_module_individuals.models import TrackingDevices
+from gn_module_individuals_managment.models import TrackingDevices
 
 devices_example = [
     (

@@ -10,8 +10,8 @@ from geonature.tests.utils import get_id_nomenclature
 from geonature.utils.env import db
 from pypnusershub.tests.utils import set_logged_user
 
-from gn_module_individuals.models import IndividualDeployments, TrackingDevices
-from gn_module_individuals.utils.errors import ApiErrorCode
+from gn_module_individuals_managment.models import IndividualDeployments, TrackingDevices
+from gn_module_individuals_managment.utils.errors import ApiErrorCode
 
 # ===========================================================================
 # GET /individuals/individuals/geometry  (individuals_geometry)
