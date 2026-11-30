@@ -65,7 +65,7 @@ export class IndividualsInfoComponent implements OnInit {
 
   public availableDeploymentsColumnsParams = DEPLOYMENT_MODEL;
   public displayedDeploymentsColumnsParams: string[] =
-    this._config.INDIVIDUALS?.INDIVIDUALS?.DEPLOYMENT_LIST_COLUMNS ?? [];
+    this._config.INDIVIDUALS_MANAGMENT?.INDIVIDUALS?.DEPLOYMENT_LIST_COLUMNS ?? [];
   public rowHeight: number = DATATABLE_CONFIG.TABLE_ROW_HEIGHT;
   public allowedToDelete: AccessResult = { id: 0, access: false, message: null };
   public allowedToEdit: AccessResult = { id: 0, access: false, message: null };
@@ -138,7 +138,7 @@ export class IndividualsInfoComponent implements OnInit {
       this._setPermissions();
 
       // Get the temporaly configured dataset for the curent cd_nom
-      this._currentDataset = this._config.INDIVIDUALS.INDIVIDUALS?.TAXON_DATASET?.find(
+      this._currentDataset = this._config.INDIVIDUALS_MANAGMENT.INDIVIDUALS?.TAXON_DATASET?.find(
         (taxonDataset: { CD_NOM: number; DATASET_SHORT_NAME: string }) =>
           taxonDataset.CD_NOM === datatable.cd_nom
       ).ID_DATASET;
@@ -183,7 +183,7 @@ export class IndividualsInfoComponent implements OnInit {
     this._syntheseService
       .getSyntheseData(
         {
-          limit: this._config.INDIVIDUALS.INDIVIDUALS.MAX_OBS_NB ?? null,
+          limit: this._config.INDIVIDUALS_MANAGMENT.INDIVIDUALS.MAX_OBS_NB ?? null,
           modif_since_validation: false,
           individuals: [this.datatable.id_individual],
         },
@@ -510,9 +510,9 @@ export class IndividualsInfoComponent implements OnInit {
 
     let layerSelected = {
       color:
-        this._config.INDIVIDUALS.GLOBAL.SELECTED_LAYER_COLOR ?? MAP_CONFIG.SELECTED_LAYER_COLOR,
+        this._config.INDIVIDUALS_MANAGMENT.GLOBAL.SELECTED_LAYER_COLOR ?? MAP_CONFIG.SELECTED_LAYER_COLOR,
       fillColor:
-        this._config.INDIVIDUALS.GLOBAL.SELECTED_LAYER_COLOR ?? MAP_CONFIG.SELECTED_LAYER_COLOR,
+        this._config.INDIVIDUALS_MANAGMENT.GLOBAL.SELECTED_LAYER_COLOR ?? MAP_CONFIG.SELECTED_LAYER_COLOR,
       fillOpacity: MAP_CONFIG.SELECTED_LAYER_OPACITY,
       radius: MAP_CONFIG.SELECTED_LAYER_RADIUS,
       weight: MAP_CONFIG.SELECTED_LAYER_WEIGHT,
@@ -520,9 +520,9 @@ export class IndividualsInfoComponent implements OnInit {
 
     let layerUnselected = {
       fillColor:
-        this._config.INDIVIDUALS.GLOBAL.UNSELECTED_LAYER_COLOR ?? MAP_CONFIG.UNSELECTED_LAYER_COLOR,
+        this._config.INDIVIDUALS_MANAGMENT.GLOBAL.UNSELECTED_LAYER_COLOR ?? MAP_CONFIG.UNSELECTED_LAYER_COLOR,
       color:
-        this._config.INDIVIDUALS.GLOBAL.UNSELECTED_LAYER_COLOR ?? MAP_CONFIG.UNSELECTED_LAYER_COLOR,
+        this._config.INDIVIDUALS_MANAGMENT.GLOBAL.UNSELECTED_LAYER_COLOR ?? MAP_CONFIG.UNSELECTED_LAYER_COLOR,
       fillOpacity: MAP_CONFIG.UNSELECTED_LAYER_OPACITY,
       radius: MAP_CONFIG.UNSELECTED_LAYER_RADIUS,
       weight: MAP_CONFIG.UNSELECTED_LAYER_WEIGHT,
@@ -530,9 +530,9 @@ export class IndividualsInfoComponent implements OnInit {
 
     let firstLayerUnselected = {
       fillColor:
-        this._config.INDIVIDUALS.INDIVIDUALS.FIRST_LAYER_COLOR ?? MAP_CONFIG.FIRST_LAYER_COLOR,
+        this._config.INDIVIDUALS_MANAGMENT.INDIVIDUALS.FIRST_LAYER_COLOR ?? MAP_CONFIG.FIRST_LAYER_COLOR,
       color:
-        this._config.INDIVIDUALS.GLOBAL.UNSELECTED_LAYER_COLOR ?? MAP_CONFIG.UNSELECTED_LAYER_COLOR,
+        this._config.INDIVIDUALS_MANAGMENT.GLOBAL.UNSELECTED_LAYER_COLOR ?? MAP_CONFIG.UNSELECTED_LAYER_COLOR,
       fillOpacity: MAP_CONFIG.FIRST_LAYER_OPACITY,
       radius: MAP_CONFIG.FIRST_LAYER_RADIUS,
       weight: MAP_CONFIG.FIRST_LAYER_WEIGHT,

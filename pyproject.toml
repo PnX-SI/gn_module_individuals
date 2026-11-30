@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "gn_module_individuals_managment"
 dynamic = ["version"]
-description = "Module individus GeoNature"
+description = "Individuals managment module for GeoNature"
 readme = { file = "README.md", content-type = "text/markdown" }
 maintainers = [
   { name = "Parc National de la Vanoise", email = "equipe.si@vanoise-parcnational.fr" },

@@ -18,8 +18,8 @@ import sqlalchemy as sa
 # revision identifiers, used by Alembic.
 revision = "smpl0001_metadata"
 down_revision = None
-branch_labels = ("individuals-samples",)
-depends_on = ("individuals",)
+branch_labels = ("individuals-managment-samples",)
+depends_on = ("individuals-managment",)
 
 AF_NAME = "Cadre d'acquisition de test Individus"
 

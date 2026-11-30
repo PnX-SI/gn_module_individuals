@@ -33,7 +33,7 @@ export class IndividualsFiltersComponent implements OnInit, OnDestroy {
 
   public filtersForm!: FormGroup;
   public formConstraints: Record<string, FormConstraint> = INDIVIDUALS_FORM_CONSTRAINTS;
-  public taxonListId: string = this._config.INDIVIDUALS.GLOBAL.ID_TAXON_LIST;
+  public taxonListId: string = this._config.INDIVIDUALS_MANAGMENT.GLOBAL.ID_TAXON_LIST;
   private _destroy$ = new Subject<void>();
 
   constructor(

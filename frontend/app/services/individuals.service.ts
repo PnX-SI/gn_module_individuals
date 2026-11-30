@@ -159,7 +159,7 @@ export class IndividualsService {
    * exports the whole filtered ans sorted list, bounded by its own NB_MAX_EXPORT).
    * Triggers a browser download once the file is received.
    *
-   * @param {string} format One of config.INDIVIDUALS.INDIVIDUALS.EXPORT_FORMAT
+   * @param {string} format One of config.INDIVIDUALS_MANAGMENT.INDIVIDUALS.EXPORT_FORMAT
    * @param {APIIndividualFiltersParams & APISortParams} params Currently applied filters and sort params
    * @memberof IndividualsService
    */

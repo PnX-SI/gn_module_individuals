@@ -28,14 +28,14 @@ import { ModalComponent } from '../../modal/modal.component';
 })
 export class DevicesListComponent implements OnInit, OnDestroy {
   public availableColumnsParams = DEVICE_MODEL;
-  public displayedColumnsParams: string[] = this._config.INDIVIDUALS?.DEVICES?.LIST_COLUMNS ?? [];
+  public displayedColumnsParams: string[] = this._config.INDIVIDUALS_MANAGMENT?.DEVICES?.LIST_COLUMNS ?? [];
   private _datatable$ = new BehaviorSubject<PaginatedItemCollection<Device> | null>(null);
   public datatable$: Observable<PaginatedItemCollection<Device>> = this._datatable$.pipe(
     filter((data): data is PaginatedItemCollection<Device> => data !== null)
   );
   private _datatable!: PaginatedItemCollection<Device>;
   public nbRowsToDisplay =
-    this._config.INDIVIDUALS?.DEVICES?.DEFAULT_PAGE_SIZE ?? DATATABLE_CONFIG.PER_PAGE_OPTION;
+    this._config.INDIVIDUALS_MANAGMENT?.DEVICES?.DEFAULT_PAGE_SIZE ?? DATATABLE_CONFIG.PER_PAGE_OPTION;
   public fieldsTranslation = 'Individuals.Devices.Fields';
   public allowedToEdit: Record<number, AccessResult> = {};
   public allowedToDelete: Record<number, AccessResult> = {};
@@ -48,7 +48,7 @@ export class DevicesListComponent implements OnInit, OnDestroy {
   };
   public APISortParams: APISortParams = DEVICES_DEFAULT_SORT;
   private _APIFiltersParams: APIDeviceFiltersParams = {};
-  public exportFormats: string[] = this._config.INDIVIDUALS?.DEVICES?.EXPORT_FORMAT ?? [];
+  public exportFormats: string[] = this._config.INDIVIDUALS_MANAGMENT?.DEVICES?.EXPORT_FORMAT ?? [];
 
   constructor(
     private _config: ConfigService,

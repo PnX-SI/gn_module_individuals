@@ -8,7 +8,10 @@ from geonature.tests.utils import get_id_nomenclature
 from geonature.utils.env import db
 
 from gn_module_individuals_managment.models import TrackingDevices
-from gn_module_individuals_managment.schemas import TrackingDeviceDetailSchema, TrackingDeviceWriteSchema
+from gn_module_individuals_managment.schemas import (
+    TrackingDeviceDetailSchema,
+    TrackingDeviceWriteSchema,
+)
 from gn_module_individuals_managment.utils.errors import ApiErrorCode
 
 
