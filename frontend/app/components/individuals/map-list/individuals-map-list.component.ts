@@ -35,14 +35,14 @@ import { ModalComponent } from '../../modal/modal.component';
 export class IndividualsMapListComponent implements OnInit, OnDestroy {
   public availableColumnsParams = INDIVIDUAL_MODEL;
   public displayedColumnsParams: string[] =
-    this._config.INDIVIDUALS?.INDIVIDUALS?.LIST_COLUMNS ?? [];
+    this._config.INDIVIDUALS_MANAGMENT?.INDIVIDUALS?.LIST_COLUMNS ?? [];
   private _datatable$ = new BehaviorSubject<PaginatedItemCollection<Individual> | null>(null);
   public datatable$: Observable<PaginatedItemCollection<Individual>> = this._datatable$.pipe(
     filter((data): data is PaginatedItemCollection<Individual> => data !== null)
   );
   private _datatable!: PaginatedItemCollection<Individual>;
   public nbRowsToDisplay =
-    this._config.INDIVIDUALS?.INDIVIDUALS?.DEFAULT_PAGE_SIZE ?? DATATABLE_CONFIG.PER_PAGE_OPTION;
+    this._config.INDIVIDUALS_MANAGMENT?.INDIVIDUALS?.DEFAULT_PAGE_SIZE ?? DATATABLE_CONFIG.PER_PAGE_OPTION;
   public allowedToAdd: AccessResult = { id: 0, access: false, message: null };
   public allowedToEdit: Record<number, AccessResult> = {};
   public allowedToDelete: Record<number, AccessResult> = {};
@@ -52,7 +52,7 @@ export class IndividualsMapListComponent implements OnInit, OnDestroy {
     filter((data): data is FeatureCollection<Individual> => data !== null)
   );
   public defaultFilters: APIIndividualFiltersParams = {};
-  public exportFormats: string[] = this._config.INDIVIDUALS?.INDIVIDUALS?.EXPORT_FORMAT ?? [];
+  public exportFormats: string[] = this._config.INDIVIDUALS_MANAGMENT?.INDIVIDUALS?.EXPORT_FORMAT ?? [];
   private _destroy$ = new Subject<void>();
   private _APIPaginationParams: APIPaginationParams = {
     page: 1,

@@ -45,7 +45,7 @@ export class DevicesInfoComponent implements OnInit {
 
       // If they're deployments to display, create the columns table for ngx-datatable with translated fields
       if (datatable.deployments?.length > 0) {
-        const props = this._config.INDIVIDUALS.DEVICES
+        const props = this._config.INDIVIDUALS_MANAGMENT.DEVICES
           .DEPLOYMENT_LIST_COLUMNS as (keyof Deployment)[];
 
         forkJoin(

@@ -35,12 +35,12 @@ export class IndividualsFormComponent implements OnInit {
   public formAction!: string;
   public form!: FormGroup;
   public formConstraints: Record<string, FormConstraint> = INDIVIDUALS_FORM_CONSTRAINTS;
-  public taxonListId: string = this.config.INDIVIDUALS.GLOBAL.ID_TAXON_LIST;
+  public taxonListId: string = this.config.INDIVIDUALS_MANAGMENT?.GLOBAL?.ID_TAXON_LIST;
   public datatable!: Individual;
   public additionalFields: Array<any> = [];
   public availableDeploymentsColumnsParams = DEPLOYMENT_MODEL;
   public displayedDeploymentsColumnsParams: string[] =
-    this.config.INDIVIDUALS?.INDIVIDUALS?.DEPLOYMENT_LIST_COLUMNS ?? [];
+    this.config.INDIVIDUALS_MANAGMENT?.INDIVIDUALS?.DEPLOYMENT_LIST_COLUMNS ?? [];
   private _dataTable_deployments$ = new BehaviorSubject<ItemCollection<Deployment> | null>(null);
   public dataTable_deployments$: Observable<ItemCollection<Deployment>> =
     this._dataTable_deployments$.pipe(
@@ -136,7 +136,7 @@ export class IndividualsFormComponent implements OnInit {
         filter((taxon) => taxon !== null && typeof taxon === 'object'),
         tap((taxon) => {
           // Get the temporaly configured dataset for the curent cd_nom
-          this._currentDataset = this.config.INDIVIDUALS.INDIVIDUALS?.TAXON_DATASET?.find(
+          this._currentDataset = this.config.INDIVIDUALS_MANAGMENT.INDIVIDUALS?.TAXON_DATASET?.find(
             (taxonDataset: { CD_NOM: number; DATASET_SHORT_NAME: string }) =>
               taxonDataset.CD_NOM === taxon.cd_nom
           )?.ID_DATASET;
@@ -170,7 +170,7 @@ export class IndividualsFormComponent implements OnInit {
         switchMap(({ datatable }) => {
           if (this.formAction == 'EDIT' && datatable?.id_individual) {
             // Get the temporaly configured dataset for the curent cd_nom
-            this._currentDataset = this.config.INDIVIDUALS.INDIVIDUALS?.TAXON_DATASET?.find(
+            this._currentDataset = this.config.INDIVIDUALS_MANAGMENT.INDIVIDUALS?.TAXON_DATASET?.find(
               (taxonDataset: { CD_NOM: number; DATASET_SHORT_NAME: string }) =>
                 taxonDataset.CD_NOM === datatable.cd_nom
             )?.ID_DATASET;

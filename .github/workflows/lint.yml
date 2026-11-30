@@ -12,7 +12,7 @@ jobs:
       - name: Backend code formatting check (Black)
         uses: psf/black@stable
         with:
-          src: "./backend/gn_module_individuals"
+          src: "./backend/gn_module_individuals_managment"
   frontend:
     runs-on: ubuntu-latest
     steps:

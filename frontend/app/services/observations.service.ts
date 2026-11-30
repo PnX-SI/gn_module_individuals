@@ -98,7 +98,7 @@ export class ObservationsService {
    * exports the whole filtered and sorted list, bounded by its own NB_MAX_EXPORT).
    * Triggers a browser download once the file is received.
    *
-   * @param {string} format One of config.INDIVIDUALS.OBSERVATIONS.EXPORT_FORMAT
+   * @param {string} format One of config.INDIVIDUALS_MANAGMENT.OBSERVATIONS.EXPORT_FORMAT
    * @param {APIObservationFiltersParams & APISortParams} params Currently applied filters and sorts
    * @memberof IndividualsService
    */
