@@ -11,5 +11,5 @@ def _has_ud(module_code):
 
 def can_link_module(module_code):
     """True if the current user may attach/detach an individual to/from module_code:
-    flat U+D permission (no instance scope) on both INDIVIDUALS and module_code."""
+    flat U+D permission (no instance scope) on both INDIVIDUALS object and module_code."""
     return _has_ud(MODULE_CODE) and _has_ud(module_code)

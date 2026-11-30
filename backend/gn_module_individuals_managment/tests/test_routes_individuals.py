@@ -890,7 +890,7 @@ class TestUpdateIndividual:
 
 @pytest.fixture
 def target_module(modules):
-    """A module distinct from INDIVIDUALS."""
+    """A module distinct from INDIVIDUALS_MANAGMENT."""
     return modules[0]
 
 

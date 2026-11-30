@@ -14,7 +14,7 @@ revision = "0001_init_module_permissions"
 down_revision = None
 branch_labels = ("individuals",)
 
-MODULE_CODE = "INDIVIDUALS"
+MODULE_CODE = "INDIVIDUALS_MANAGMENT"
 SCHEMA_NAME = "gn_individual"
 
 
@@ -36,10 +36,10 @@ def upgrade():
         WHERE code_object = 'INDIVIDUALS'
         """))
 
-    op.execute(sa.text("""
+    op.execute(sa.text(f"""
         UPDATE gn_commons.t_modules 
         SET support_additional_fields = true
-        WHERE module_code = 'INDIVIDUALS'
+        WHERE module_code = '{MODULE_CODE}'
         """))
 
     op.execute(sa.text(f"""

@@ -55,7 +55,7 @@ ADDITIONAL_FIELDS = {
         "widget_name": "number",
         "field_order": 1,
         "object_code": "INDIVIDUALS",
-        "module_code": "INDIVIDUALS",
+        "module_code": "INDIVIDUALS_MANAGMENT",
     },
     "death_date": {
         "field_label": "Date du décès",
@@ -63,7 +63,7 @@ ADDITIONAL_FIELDS = {
         "widget_name": "date",
         "field_order": 2,
         "object_code": "INDIVIDUALS",
-        "module_code": "INDIVIDUALS",
+        "module_code": "INDIVIDUALS_MANAGMENT",
     },
     "feather_obs": {
         "field_label": "Plumage",
@@ -71,7 +71,7 @@ ADDITIONAL_FIELDS = {
         "widget_name": "text",
         "field_order": 3,
         "object_code": "INDIVIDUALS",
-        "module_code": "INDIVIDUALS",
+        "module_code": "INDIVIDUALS_MANAGMENT",
     },
     "capture_type": {
         "field_label": "Type de capture",

@@ -87,7 +87,7 @@ class TestListObservations:
         assert item["id_synthese"] == observations["ind2"].id_synthese
         assert item["id_individual"] == individuals[2].id_individual
         assert item["individual_name"] == individuals[2].individual_name
-        list_columns = app.config["INDIVIDUALS"]["OBSERVATIONS"]["LIST_COLUMNS"]
+        list_columns = app.config["INDIVIDUALS_MANAGMENT"]["OBSERVATIONS"]["LIST_COLUMNS"]
         assert set(list_columns) <= item.keys()
 
     def test_filter_several_individuals(self, users, observations, individuals):

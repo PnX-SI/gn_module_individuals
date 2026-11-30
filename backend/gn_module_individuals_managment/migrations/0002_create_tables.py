@@ -15,7 +15,7 @@ down_revision = "0001_init_module_permissions"
 branch_labels = None
 depends_on = None
 
-MODULE_CODE = "INDIVIDUALS"
+MODULE_CODE = "INDIVIDUALS_MANAGMENT"
 SCHEMA_NAME = "gn_individual"
 
 

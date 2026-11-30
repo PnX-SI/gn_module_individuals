@@ -81,9 +81,9 @@ def ensure_individuals_module(app, users):
     # Créer les objets métier du module s'ils n'existent pas encore
     with db.session.begin_nested():
         for code, description in [
-            ("INDIVIDUALS", "Gestion des individus, déploiements et captures"),
-            ("DEVICES", "Gestion des individus"),
-            ("SAMPLES", "Gestion des échantillons dans Individus"),
+            ("INDIVIDUALS", "Gestion des individus, déploiements"),
+            ("DEVICES", "Gestion des devices"),
+            ("SAMPLES", "Gestion des échantillons"),
         ]:
             if db.session.scalar(select(PermObject).filter_by(code_object=code)) is None:
                 db.session.add(PermObject(code_object=code, description_object=description))
