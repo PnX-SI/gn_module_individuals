@@ -2,7 +2,7 @@ import json
 
 from flask import make_response, request, g, jsonify, send_from_directory
 from marshmallow import EXCLUDE, ValidationError
-from sqlalchemy import func, select
+from sqlalchemy import func, select, or_
 from sqlalchemy.orm import joinedload, raiseload, selectinload
 
 from geonature.core.gn_monitoring.models import TIndividuals
@@ -83,8 +83,12 @@ def _apply_filters(query, filters):
     if bbox is not None:
         west, south, east, north = bbox
         envelope = func.ST_MakeEnvelope(west, south, east, north, 4326)
+        last_observation_geom = individual_last_observation_geom_expression()
         query = query.where(
-            func.ST_Intersects(individual_last_observation_geom_expression(), envelope)
+            or_(
+                last_observation_geom.is_(None),
+                func.ST_Intersects(individual_last_observation_geom_expression(), envelope),
+            )
         )
 
     return query
@@ -487,7 +491,7 @@ def list_individuals(scope):
     :query int cd_nom: filter on the taxon
     :query boolean active: filter on the active field
     :query string bbox: filter on ``west,south,east,north`` (EPSG:4326),
-        based on the last known observation
+        based on the last known observation. If no observation the indivual is return
     :query string individual_name: filter on the individual name (partial match)
     :query string search: filter on individuals having a deployment on a device
         whose label (``provider_name-code``) matches (partial match)
