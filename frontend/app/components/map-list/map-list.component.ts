@@ -1,6 +1,7 @@
 import {
   Component,
   OnInit,
+  OnDestroy,
   AfterViewInit,
   HostListener,
   Input,
@@ -33,7 +34,7 @@ import { calcContentHeight } from '../../utils/functions.util';
   styleUrls: ['map-list.component.scss'],
   standalone: false,
 })
-export class MapListComponent implements OnInit, AfterViewInit {
+export class MapListComponent implements OnInit, AfterViewInit, OnDestroy {
   public contentHeight: number = CONTENT_CONFIG.MIN_HEIGHT;
   @Output() pagination: EventEmitter<any> = new EventEmitter();
   @Output() sort: EventEmitter<any> = new EventEmitter();
@@ -84,6 +85,7 @@ export class MapListComponent implements OnInit, AfterViewInit {
   private _mapMoveHandler: (() => void) | null = null;
   private _ignoreNextMapMoveEnd = false;
   private _hasZoomedToFeatures = false;
+  private _mapResizeObserver: ResizeObserver | null = null;
 
   constructor(
     private _mapService: MapService,
@@ -113,11 +115,19 @@ export class MapListComponent implements OnInit, AfterViewInit {
 
       this.mapReady = true;
       this._resizeMap();
-      this._bindMapMove();
+      this._observeMapSize();
 
       // Delay the zoom on features to ensure that the map is fully initialized
       requestAnimationFrame(() => this._zoomOnFeatures());
     }, 0);
+  }
+
+  ngOnDestroy(): void {
+    this._mapResizeObserver?.disconnect();
+
+    if (this._map && this._mapMoveHandler) {
+      this._map.off('moveend', this._mapMoveHandler);
+    }
   }
 
   // Listen to window resize event to recalculate the content height and resize the map
@@ -291,6 +301,10 @@ export class MapListComponent implements OnInit, AfterViewInit {
         return;
       }
 
+      if (!this._mapMoveHandler) {
+        this._bindMapMove();
+      }
+      
       const layer = L.geoJSON(mapData);
       const bounds = layer.getBounds();
 
@@ -306,6 +320,17 @@ export class MapListComponent implements OnInit, AfterViewInit {
         this.noGeometry = true;
       }
     });
+  }
+
+  /**
+   * Observe the Leaflet map container and update the map when its size changes.
+   *
+   * @private
+   * @memberof MapListComponent
+   */
+  private _observeMapSize(): void {
+    this._mapResizeObserver = new ResizeObserver(() => this._resizeMap());
+    this._mapResizeObserver.observe(this._map.getContainer());
   }
 
   /**
