@@ -3,8 +3,7 @@
 Individuals-samples demo data.
 
 Observations (marked bouquetins, tracking) and captures
-(bouquetins and tétras-lyre), with the additional
-fields from smpl0001_metadata, and link individuals to modules (OCCTAX, and
+(bouquetins and tétras-lyre) and link individuals to modules (OCCTAX, and
 CMR_BOUQUETIN if installed) via cor_individual_module.
 
 Revision ID: smpl0003_captures_occtax
@@ -78,23 +77,20 @@ def upgrade():
         WHERE ds.dataset_shortname IN ('OCCTAX_BOUQMARQ_TEST', 'CAPTURES_TETRAS_TEST')
     """))
 
-    # Plan du Lac is Evasion's sighting (bouquetin femelle) : with_young is set.
+    # Plan du Lac is Evasion's sighting
     op.execute(sa.text("""
-        WITH releve_species (place_name, cd_nom, nom_cite, with_young) AS (
+        WITH releve_species (place_name, cd_nom, nom_cite) AS (
             VALUES
-            ('Col de la Vanoise',       2962, 'Tétras lyre',         NULL),
-            ('Refuge de Prariond',      2962, 'Tétras lyre',         NULL),
-            ('Pointe de la Réchasse', 61098, 'Bouquetin des Alpes',  NULL),
-            ('Plan du Lac',           61098, 'Bouquetin des Alpes',  'Probable')
+            ('Col de la Vanoise',       2962, 'Tétras lyre'),
+            ('Refuge de Prariond',      2962, 'Tétras lyre'),
+            ('Pointe de la Réchasse', 61098, 'Bouquetin des Alpes'),
+            ('Plan du Lac',           61098, 'Bouquetin des Alpes')
         )
         INSERT INTO pr_occtax.t_occurrences_occtax (
-            id_releve_occtax, cd_nom, nom_cite, meta_v_taxref, additional_fields
+            id_releve_occtax, cd_nom, nom_cite, meta_v_taxref
         )
         SELECT
-            r.id_releve_occtax, s.cd_nom, s.nom_cite, 'Taxref v18',
-            CASE WHEN s.with_young IS NOT NULL
-                THEN jsonb_build_object('with_young', s.with_young)
-            END
+            r.id_releve_occtax, s.cd_nom, s.nom_cite, 'Taxref v18'
         FROM pr_occtax.t_releves_occtax r
         JOIN gn_meta.t_datasets ds ON ds.id_dataset = r.id_dataset
         JOIN releve_species s ON s.place_name = r.place_name
@@ -122,8 +118,8 @@ def upgrade():
     """))
 
     # Field sightings identified by physical marking (no place name, random
-    # positions in Vanoise): Patastrophe (5, male), Evasion (3, female,
-    # with_young set), Obiwan (0), covering the requested 0-5 range so
+    # positions in Vanoise): Patastrophe (5, male), Evasion (3, female),
+    # Obiwan (0), covering the requested 0-5 range so
     # movement can be tested.
     op.execute(sa.text("""
         WITH sighting_data (individual_name, lon, lat, obs_date, id_digitiser) AS (
@@ -171,23 +167,20 @@ def upgrade():
         """))
 
     op.execute(sa.text("""
-        WITH sighting_individual (obs_date, individual_name, with_young) AS (
+        WITH sighting_individual (obs_date, individual_name) AS (
             VALUES
-            ('2026-07-01 10:15'::timestamp, 'Patastrophe', NULL),
-            ('2026-07-04 14:40'::timestamp, 'Patastrophe', NULL),
-            ('2026-07-08 09:05'::timestamp, 'Patastrophe', NULL),
-            ('2026-07-12 16:20'::timestamp, 'Patastrophe', NULL),
-            ('2026-07-15 08:50'::timestamp, 'Patastrophe', NULL),
-            ('2026-07-03 11:30'::timestamp, 'Evasion',     'Certain'),
-            ('2026-07-10 13:10'::timestamp, 'Evasion',     'Certain'),
-            ('2026-07-18 07:55'::timestamp, 'Evasion',     'Absence')
+            ('2026-07-01 10:15'::timestamp, 'Patastrophe'),
+            ('2026-07-04 14:40'::timestamp, 'Patastrophe'),
+            ('2026-07-08 09:05'::timestamp, 'Patastrophe'),
+            ('2026-07-12 16:20'::timestamp, 'Patastrophe'),
+            ('2026-07-15 08:50'::timestamp, 'Patastrophe'),
+            ('2026-07-03 11:30'::timestamp, 'Evasion'),
+            ('2026-07-10 13:10'::timestamp, 'Evasion'),
+            ('2026-07-18 07:55'::timestamp, 'Evasion')
         )
-        INSERT INTO pr_occtax.t_occurrences_occtax (id_releve_occtax, cd_nom, nom_cite, meta_v_taxref, additional_fields)
+        INSERT INTO pr_occtax.t_occurrences_occtax (id_releve_occtax, cd_nom, nom_cite, meta_v_taxref)
         SELECT
-            r.id_releve_occtax, 61098, 'Bouquetin des Alpes', 'Taxref v18',
-            CASE WHEN si.with_young IS NOT NULL
-                THEN jsonb_build_object('with_young', si.with_young)
-            END
+            r.id_releve_occtax, 61098, 'Bouquetin des Alpes', 'Taxref v18'
         FROM pr_occtax.t_releves_occtax r
         JOIN gn_meta.t_datasets ds ON ds.id_dataset = r.id_dataset
         JOIN sighting_individual si ON si.obs_date = r.date_min
@@ -313,7 +306,7 @@ def upgrade():
         )
         INSERT INTO pr_occtax.t_releves_occtax (
             id_dataset, id_digitiser, id_module, date_min, date_max,
-            place_name, grp_method, comment, geom_4326, geom_local, additional_fields
+            place_name, grp_method, comment, geom_4326, geom_local
         )
         SELECT
             ds.id_dataset,
@@ -325,8 +318,7 @@ def upgrade():
             'Capture',
             'Capture physique : pose de marquage et mesures biométriques',
             ST_SetSRID(ST_MakePoint(d.lon, d.lat), 4326),
-            ST_Transform(ST_SetSRID(ST_MakePoint(d.lon, d.lat), 4326), 2154),
-            jsonb_build_object('capture_type', d.capture_type, 'capture_event', d.capture_event)
+            ST_Transform(ST_SetSRID(ST_MakePoint(d.lon, d.lat), 4326), 2154)
         FROM capture_data d
         CROSS JOIN occtax_module m
         CROSS JOIN capture_dataset ds
@@ -351,19 +343,18 @@ def upgrade():
     """))
 
     op.execute(sa.text("""
-        WITH occ_data (place_name, weight, horn_size) AS (
+        WITH occ_data (place_name) AS (
             VALUES
-            ('Refuge de l''Arpont',           38.0, 12),
-            ('Col d''Aussois',                45.5, 18),
-            ('Fond d''Aussois',                65.0, 62),
-            ('Refuge du Fond d''Aussois',      68.5, 65)
+            ('Refuge de l''Arpont'),
+            ('Col d''Aussois'),
+            ('Fond d''Aussois'),
+            ('Refuge du Fond d''Aussois')
         )
         INSERT INTO pr_occtax.t_occurrences_occtax (
-            id_releve_occtax, cd_nom, nom_cite, meta_v_taxref, additional_fields
+            id_releve_occtax, cd_nom, nom_cite, meta_v_taxref
         )
         SELECT
-            r.id_releve_occtax, 61098, 'Bouquetin des Alpes', 'Taxref v18',
-            jsonb_build_object('weight', o.weight, 'horn_size', o.horn_size)
+            r.id_releve_occtax, 61098, 'Bouquetin des Alpes', 'Taxref v18'
         FROM pr_occtax.t_releves_occtax r
         JOIN gn_meta.t_datasets ds ON ds.id_dataset = r.id_dataset
         JOIN occ_data o ON o.place_name = r.place_name
@@ -410,7 +401,7 @@ def upgrade():
         )
         INSERT INTO pr_occtax.t_releves_occtax (
             id_dataset, id_digitiser, id_module, date_min, date_max,
-            place_name, grp_method, comment, geom_4326, geom_local, additional_fields
+            place_name, grp_method, comment, geom_4326, geom_local
         )
         SELECT
             ds.id_dataset,
@@ -422,8 +413,7 @@ def upgrade():
             'Capture',
             'Capture physique : pose de marquage et mesures biométriques',
             ST_SetSRID(ST_MakePoint(d.lon, d.lat), 4326),
-            ST_Transform(ST_SetSRID(ST_MakePoint(d.lon, d.lat), 4326), 2154),
-            jsonb_build_object('capture_type', d.capture_type, 'capture_event', d.capture_event)
+            ST_Transform(ST_SetSRID(ST_MakePoint(d.lon, d.lat), 4326), 2154)
         FROM capture_data d
         CROSS JOIN occtax_module m
         CROSS JOIN capture_dataset ds
@@ -445,17 +435,16 @@ def upgrade():
     """))
 
     op.execute(sa.text("""
-        WITH occ_data (place_name, weight, wing_size) AS (
+        WITH occ_data (place_name) AS (
             VALUES
-            ('Refuge du Fond des Fours', 1.05, 27),
-            ('Col de la Leisse',         1.35, 31)
+            ('Refuge du Fond des Fours'),
+            ('Col de la Leisse')
         )
         INSERT INTO pr_occtax.t_occurrences_occtax (
-            id_releve_occtax, cd_nom, nom_cite, meta_v_taxref, additional_fields
+            id_releve_occtax, cd_nom, nom_cite, meta_v_taxref
         )
         SELECT
-            r.id_releve_occtax, 2962, 'Tétras lyre', 'Taxref v18',
-            jsonb_build_object('weight', o.weight, 'wing_size', o.wing_size)
+            r.id_releve_occtax, 2962, 'Tétras lyre', 'Taxref v18'
         FROM pr_occtax.t_releves_occtax r
         JOIN gn_meta.t_datasets ds ON ds.id_dataset = r.id_dataset
         JOIN occ_data o ON o.place_name = r.place_name
