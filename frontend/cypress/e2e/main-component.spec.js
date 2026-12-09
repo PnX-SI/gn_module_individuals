@@ -1,21 +1,28 @@
+import '../support/commands';
+
 describe('Individuals main component', () => {
   beforeEach(() => {
     cy.geonatureLogin();
-    cy.visit('/#/individuals');
+    cy.interceptConfig({
+      DEFAULT_LANGUAGE: "fr"
+    });
+    cy.visit('/#/');
+    cy.wait('@config');
+  });
+  
+  it('access module from sidebar', () => {
+    cy.get("[data-qa=gn-sidenav-link-INDIVIDUALS]").should('be.visible').click();
+    
+    cy.get("[data-qa=individuals-nav]").should('contain', 'Individus');
+    cy.get("[data-qa=observations-nav]").should('contain', 'Observations');
+    cy.get("[data-qa=equipment-nav]").should('contain', 'Equipements de suivi');
   });
 
-  it('displays the navigation tabs', () => {
-    cy.get('#individuals-tab').should('be.visible');
+  it('check individual page content', () => {
+    cy.get('[data-qa="gn-sidenav-link-INDIVIDUALS"]').should('be.visible').click();
 
-    cy.get('#individuals-tab a[mat-tab-link]').should('have.length', 3);
-    cy.get('#individuals-tab a[mat-tab-link]').eq(0).should('contain', 'Individuals');
-    cy.get('#individuals-tab a[mat-tab-link]').eq(1).should('contain', 'Observations');
-    cy.get('#individuals-tab a[mat-tab-link]').eq(2).should('contain', 'Tracking devices');
-  });
+    cy.get('[data-qa="datatable"]').should('be.visible').should('be.visible');
 
-  it('links each tab to the expected route', () => {
-    cy.get('#individuals-tab a[mat-tab-link]').eq(0).should('have.attr', 'href', '/individuals');
-    cy.get('#individuals-tab a[mat-tab-link]').eq(1).should('have.attr', 'href', '/observations');
-    cy.get('#individuals-tab a[mat-tab-link]').eq(2).should('have.attr', 'href', '/devices');
+    cy.get('.leaflet-points-pane > .leaflet-zoom-animated').should('be.visible');
   });
 });

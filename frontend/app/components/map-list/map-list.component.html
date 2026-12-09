@@ -10,6 +10,7 @@
       {{ noGeometryMessage }}
     </div>
     <pnx-map
+      data-qa="map"
       [height]="contentHeight + 'px'"
       [searchBar]="true"
     ></pnx-map>
@@ -28,7 +29,6 @@
       [availableColumnsParams]="availableColumnsParams"
       [dataTable$]="datatable$"
       [datatableColumnsLink]="datatableColumnsLink"
-      ;
       [nbRowsToDisplay]="nbRowsToDisplay"
       [usePagination]="usePagination"
       [fieldsTranslation]="fieldsTranslation"
