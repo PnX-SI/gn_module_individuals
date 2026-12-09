@@ -1,5 +1,4 @@
 <div [ngStyle]="contentHeight ? { 'min-height.px': contentHeight } : {}">
-  <!-- <div> -->
   <div
     class="action-buttons"
     *ngIf="displayAddButton || displayFilterButton || displayExportButton"
@@ -62,6 +61,7 @@
     ></gn-individuals-export-panel>
   </div>
   <ngx-datatable
+    data-qa="datatable"
     *ngIf="dataTable$ | async as dataTable"
     #dataTable
     class="material striped margin-top-xs table-size expandable"

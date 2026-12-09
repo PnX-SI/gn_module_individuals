@@ -11,7 +11,7 @@ maintainers = [
   { name = "Parc National de la Vanoise", email = "equipe.si@vanoise-parcnational.fr" },
 ]
 license = { file = "LICENSE.txt" }
-dependencies = ["geonature >= 2.16"]
+dependencies = ["geonature >= 2.18"]
 urls = { Repository = "https://github.com/PnVanoise/gn_module_individuals/" }
 requires-python = ">=3.9"
 
