@@ -129,15 +129,6 @@ def upgrade():
 
 
 def downgrade():
-    # OCCTAX_RELEVE/OCCTAX_DENOMBREMENT support_additional_fields predates us
-    # (GeoNature core default) and other data may depend on it: only revert
-    # our own INDIVIDUALS object.
-    op.execute(sa.text("""
-        UPDATE gn_permissions.t_objects
-        SET support_additional_fields = false
-        WHERE code_object = 'INDIVIDUALS'
-    """))
-
     if (
         op.get_bind()
         .execute(
